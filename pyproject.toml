@@ -1,0 +1,7 @@
+[project]
+name = "hello"
+version = "0.1.0"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
