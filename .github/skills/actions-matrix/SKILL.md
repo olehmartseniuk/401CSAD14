@@ -9,12 +9,22 @@ description: Створення GitHub Actions CI-матриці для Ubuntu, 
 
 Файли `ci.sh` і `ci.cmd` вже створені та перевірені локально. Для CI використовуй Python `3.12` у форматі major.minor без номера patch: `actions/setup-python` сам вибере доступний patch-реліз для кожної ОС.
 
+## Перевірені версії actions
+
+| Action | Зафіксована версія | `runs.using` | Дата перевірки |
+| --- | --- | --- | --- |
+| `actions/checkout` | `v5` | `node24` | 2026-12-18 |
+| `actions/setup-python` | `v6` | `node24` | 2026-12-18 |
+| `actions/upload-artifact` | `v6` | `node24` | 2026-12-18 |
+
+Використовуй ці версії без обов'язкової мережевої перевірки. За наявності доступу до GitHub можна звірити `action.yml` на відповідному тегу; якщо мережа недоступна або запит заблокований, зафіксуй попередження і продовжуй за цією таблицею, не зупиняючи `create-actions` чи `check`.
+
 ## Дії
 
 1. Створи `.github/workflows/ci.yml`.
 2. Налаштуй події `push` і `pull_request` лише для гілок `develop` і `master`.
 3. Створи рівно одну job з матрицею `os: [ubuntu-latest, windows-latest, macos-latest]` і `strategy.fail-fast: false`.
-4. Використай `actions/checkout@v5`, `actions/setup-python@v6` з Python `3.12` (лише major.minor, без patch), виклик `ci.sh` на Ubuntu/macOS або `.\ci.cmd` на Windows і завантаження `build/hello.pyz` через `actions/upload-artifact@v6`. Для перевірки сумісності завантаження прочитай `action.yml` у репозиторії `actions/upload-artifact` на відповідному тегу та переконайся, що `runs.using` дорівнює `node24`; у v5 використовується `node20`.
+4. Використай зафіксовані вище версії `actions/checkout`, `actions/setup-python` і `actions/upload-artifact`; setup-python має Python `3.12` (лише major.minor, без patch). Запускай `ci.sh` на Ubuntu/macOS або `.\ci.cmd` на Windows. Якщо вирішиш виконати онлайн-перевірку, звір `runs.using` у `action.yml` з таблицею; недоступність мережі — лише попередження, а не причина зупиняти роботу.
 5. Назва артефакту має містити `${{ matrix.os }}`.
 6. Не дублюй команди складання у YAML — workflow тільки викликає скрипт платформи. Не додавай інші job або елементи матриці.
 
@@ -37,7 +47,8 @@ description: Створення GitHub Actions CI-матриці для Ubuntu, 
 - `strategy.fail-fast` дорівнює `false`;
 - `python-version` дорівнює `3.12` і містить лише major.minor, щоб `setup-python` міг вибрати доступний patch-реліз на кожному runner;
 - крок Windows запускає `.\ci.cmd` (або має `shell: cmd`), щоб команда працювала в PowerShell;
-- у YAML немає команд складання, що дублюють скрипти.
+- у YAML немає команд складання, що дублюють скрипти;
+- версії actions відповідають таблиці вище. Онлайн-перевірка не є обов'язковою; не вважай відсутність мережі помилкою.
 
 ## Типова помилка
 
