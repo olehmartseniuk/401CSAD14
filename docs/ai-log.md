@@ -38,3 +38,9 @@
 - **Помилка:** job `ubuntu-latest` завершилася на кроці `actions/setup-python@v6`: версію Python `3.12.10` не знайдено в локальному cache для Ubuntu 26.04.
 - **Причина:** у workflow було зафіксовано конкретний patch-реліз, доступність якого відрізнялася між runner-ами; після оновлення Ubuntu runner цей реліз відсутній у його cache.
 - **Виправлення:** workflow тепер задає Python `3.12` без patch-номера. `actions/setup-python` підбирає доступний patch-реліз гілки 3.12 для кожної ОС, тому конфігурація не залежить від одного patch-збірника в cache. Такий самий формат закріплено в skill `actions-matrix` і prompt `create-actions`; команда `check` відхиляє версію з patch-компонентом.
+
+## Виправлення твердження про Node.js в upload-artifact
+
+- **Попереднє твердження було хибним:** `actions/upload-artifact@v5` не працює на Node.js 24; його `action.yml` визначає `runs.using: node20`. Попередження job Windows було правильним.
+- **Перевірка:** переглянув `action.yml` у `actions/upload-artifact` на GitHub для тегів `v5` і `v6`: у `v5` вказано `node20`, а у `v6` — `node24`.
+- **Виправлення:** у `.github/workflows/ci.yml`, skill `actions-matrix` і prompt `create-actions` використовується `actions/upload-artifact@v6`; інструкції вимагають перевіряти `runs.using`, а не припускати сумісність за номером версії.

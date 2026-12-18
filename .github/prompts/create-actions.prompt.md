@@ -11,7 +11,7 @@ description: Створює GitHub Actions workflow з єдиною кроспл
 ## Дії
 
 1. Прочитай `.github/skills/actions-matrix/SKILL.md`.
-2. Створи `.github/workflows/ci.yml`: `push` та `pull_request` для `develop` і `master`; одна job; матриця лише `ubuntu-latest`, `windows-latest`, `macos-latest`; `strategy.fail-fast: false`; `actions/checkout@v5`; `actions/setup-python@v6` з Python `3.12` (major.minor без patch-номера, щоб обирати доступний patch-реліз на кожній ОС); запуск `.\ci.cmd` на Windows і `bash ci.sh` на Ubuntu/macOS; `actions/upload-artifact@v5` для `build/hello.pyz` з назвою, що містить `${{ matrix.os }}`. Ці версії Actions працюють на Node.js 24.
+2. Створи `.github/workflows/ci.yml`: `push` та `pull_request` для `develop` і `master`; одна job; матриця лише `ubuntu-latest`, `windows-latest`, `macos-latest`; `strategy.fail-fast: false`; `actions/checkout@v5`; `actions/setup-python@v6` з Python `3.12` (major.minor без patch-номера, щоб обирати доступний patch-реліз на кожній ОС); запуск `.\ci.cmd` на Windows і `bash ci.sh` на Ubuntu/macOS; `actions/upload-artifact@v6` для `build/hello.pyz` з назвою, що містить `${{ matrix.os }}`. Перед твердженням про сумісність із Node.js 24 перевір `runs.using` у `action.yml` на відповідному тегу; для `upload-artifact@v6` має бути `node24` (у v5 — `node20`).
 3. Не дублюй у YAML команди складання зі скриптів. Не додавай job або ОС.
 
 ## Очікувані файли

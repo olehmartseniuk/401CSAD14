@@ -14,7 +14,7 @@ description: Створення GitHub Actions CI-матриці для Ubuntu, 
 1. Створи `.github/workflows/ci.yml`.
 2. Налаштуй події `push` і `pull_request` лише для гілок `develop` і `master`.
 3. Створи рівно одну job з матрицею `os: [ubuntu-latest, windows-latest, macos-latest]` і `strategy.fail-fast: false`.
-4. Використай `actions/checkout@v5`, `actions/setup-python@v6` з Python `3.12` (лише major.minor, без patch), виклик `ci.sh` на Ubuntu/macOS або `.\ci.cmd` на Windows і завантаження `build/hello.pyz` через `actions/upload-artifact@v5`. Ці версії працюють на Node.js 24.
+4. Використай `actions/checkout@v5`, `actions/setup-python@v6` з Python `3.12` (лише major.minor, без patch), виклик `ci.sh` на Ubuntu/macOS або `.\ci.cmd` на Windows і завантаження `build/hello.pyz` через `actions/upload-artifact@v6`. Для перевірки сумісності завантаження прочитай `action.yml` у репозиторії `actions/upload-artifact` на відповідному тегу та переконайся, що `runs.using` дорівнює `node24`; у v5 використовується `node20`.
 5. Назва артефакту має містити `${{ matrix.os }}`.
 6. Не дублюй команди складання у YAML — workflow тільки викликає скрипт платформи. Не додавай інші job або елементи матриці.
 
