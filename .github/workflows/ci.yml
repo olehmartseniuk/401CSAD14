@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - develop
+      - master
+  pull_request:
+    branches:
+      - develop
+      - master
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Run Windows build
+        if: runner.os == 'Windows'
+        run: .\ci.cmd
+      - name: Run Unix build
+        if: runner.os != 'Windows'
+        run: bash ci.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: hello-${{ matrix.os }}
+          path: build/hello.pyz

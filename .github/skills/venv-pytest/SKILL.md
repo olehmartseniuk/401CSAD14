@@ -28,7 +28,7 @@ description: Налаштування venv, pytest, кросплатформни
    - запустити `.venv`-інтерпретатором `python -m pytest -q`;
    - створити каталог `build/`;
    - створити архів командою `python -m zipapp src -o build/hello.pyz -m "hello_app.__main__:main"`;
-   - запустити архів `.venv`-інтерпретатором і перевірити, що stdout дорівнює рівно `Hello World`.
+   - запустити архів `.venv`-інтерпретатором, надрукувати його фактичний stdout у лог і перевірити, що stdout дорівнює рівно `Hello World`.
 5. Скрипти мають завершуватися ненульовим кодом після будь-якої невдалої команди або невідповідного виводу. Для порівняння виводу не додавай залежностей: використовуй засоби відповідної оболонки або стандартний модуль Python.
 6. Не додавай pipeline чи цикли до команд перевірки, які виконуєш під час роботи агента.
 
@@ -39,19 +39,20 @@ description: Налаштування venv, pytest, кросплатформни
 ## Приклад входу та результат
 
 **Вхід:** пакет `src/hello_app/` з `main()` і `add`, Python 3.12+.  
-**Очікуваний результат:** `python -m pytest -q` успішний; zipapp з каталогу `src` запускається і друкує `Hello World`; помилка будь-якого кроку завершує скрипт ненульовим кодом.
+**Очікуваний результат:** `python -m pytest -q` успішний; zipapp з каталогу `src` запускається, його фактичний вивід `Hello World` з'являється в логі перед порівнянням; помилка будь-якого кроку завершує скрипт ненульовим кодом.
 
 ## Перевірки
 
-PowerShell:
+PowerShell: не запускай `.venv`-інтерпретатор або `ci.cmd` через оператор виклику `&`. З кореня репозиторію використовуй `cmd.exe /d /c`:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
+cmd.exe /d /c '.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt'
+cmd.exe /d /c '.\.venv\Scripts\python.exe -m pytest -q'
 New-Item -ItemType Directory -Force build
-.\.venv\Scripts\python.exe -m zipapp src -o build/hello.pyz -m "hello_app.__main__:main"
-.\.venv\Scripts\python.exe build/hello.pyz
+cmd.exe /d /c '.\.venv\Scripts\python.exe -m zipapp src -o build\hello.pyz -m "hello_app.__main__:main"'
+cmd.exe /d /c '.\.venv\Scripts\python.exe build\hello.pyz'
+cmd.exe /d /c '.\ci.cmd'
 ```
 
 Перевір, що остання команда виводить рівно `Hello World`. Скрипт `ci.cmd` має автоматично перевіряти це порівняння та повертати ненульовий код при розбіжності.

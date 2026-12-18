@@ -22,3 +22,12 @@ copilot --agent python-build -p "Read .github/prompts/init.prompt.md and follow 
 ```
 
 Деталі запуску в PowerShell і Git Bash та локальної перевірки описані в [`docs/usage.md`](docs/usage.md). Архітектура — у [`docs/architecture.md`](docs/architecture.md).
+
+## Проєкт hello
+
+Пакет `hello_app` розміщено в `src/hello_app/`. Для запуску з кореня репозиторію:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m hello_app
+```
