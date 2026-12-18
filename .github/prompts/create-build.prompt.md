@@ -13,7 +13,7 @@ description: Налаштовує venv, pytest, кросплатформні с�
 1. Прочитай `.github/skills/venv-pytest/SKILL.md`.
 2. Створи `pyproject.toml` з метаданими та налаштуванням pytest `pythonpath = ['src']`, `testpaths = ['tests']`.
 3. Створи `requirements-dev.txt` з pytest у точній версії та `tests/test_calc.py` з тестом `test_basic_addition`.
-4. Створи `ci.sh` і `ci.cmd`. Кожен має створити `.venv`, встановити залежності через `python -m pip` свого середовища, запустити `python -m pytest -q`, створити `build/hello.pyz` через `python -m zipapp` з `src` і точкою входу `hello_app.__main__:main`, запустити архів та перевірити точний stdout `Hello World`. Будь-яка помилка мусить завершити скрипт ненульовим кодом.
+4. Створи `ci.sh` і `ci.cmd`. Кожен має створити `.venv`, встановити залежності через `python -m pip` свого середовища, запустити `python -m pytest -q`, створити `build/hello.pyz` через `python -m zipapp` з `src` і точкою входу `hello_app.__main__:main`, запустити архів, надрукувати його фактичний stdout у лог перед порівнянням і перевірити точний stdout `Hello World`. Будь-яка помилка мусить завершити скрипт ненульовим кодом.
 5. Виконай відповідний скрипт для поточної ОС. Не встановлюй пакети поза `.venv`.
 
 ## Очікувані файли
