@@ -44,3 +44,20 @@
 - **Попереднє твердження було хибним:** `actions/upload-artifact@v5` не працює на Node.js 24; його `action.yml` визначає `runs.using: node20`. Попередження job Windows було правильним.
 - **Перевірка:** переглянув `action.yml` у `actions/upload-artifact` на GitHub для тегів `v5` і `v6`: у `v5` вказано `node20`, а у `v6` — `node24`.
 - **Виправлення:** у `.github/workflows/ci.yml`, skill `actions-matrix` і prompt `create-actions` використовується `actions/upload-artifact@v6`; інструкції вимагають перевіряти `runs.using`, а не припускати сумісність за номером версії.
+
+## Уточнення запуску локальних перевірок
+
+- **Проблема:** PowerShell-середовище відхиляло запуск `.venv\Scripts\python.exe` та `ci.cmd` з оператором виклику `&`, тому локальні pytest, zipapp і перевірка секретів не були виконані під час попереднього `check`.
+- **Виправлення інструкцій:** у `check`, `create-build`, skill `venv-pytest` і manifest агента задокументовано запуск із PowerShell через `cmd.exe /d /c`, наприклад `cmd.exe /d /c '.\.venv\Scripts\python.exe -m pytest -q'` і `cmd.exe /d /c '.\ci.cmd'`, без `&`. У `check` також зафіксовано продовження незалежних перевірок після помилки та обов'язкову повну таблицю результатів наприкінці.
+- **Локальна перевірка за оновленим `check`:**
+
+  | Перевірка | Результат |
+  | --- | --- |
+  | Обов'язкові файли | PASS — усі 14 шляхів існують |
+  | pytest config і тест `test_basic_addition` | PASS — `pythonpath` вказує на `src`, `testpaths` на `tests`, тест присутній |
+  | pytest у `.venv` | PASS — `1 passed` |
+  | Запуск zipapp | PASS — stdout точно `Hello World`, код завершення 0 |
+  | CI matrix та Windows-команда | PASS — рівно три ОС, `fail-fast: false`, Python `3.12`, Windows запускає `.\ci.cmd` |
+  | `.gitignore` та відстеження артефактів | PASS — `.venv/` і `build/` ігноруються, `git ls-files -- .venv build` нічого не повернув |
+  | Сканування секретів | PASS — збігів серед відстежуваних файлів немає; значення секретів не виводилися |
+  | Git status | PASS — гілка `feature/init`; змінено лише цей manifest, два prompt-файли, skill і `docs/ai-log.md` |

@@ -43,15 +43,16 @@ description: Налаштування venv, pytest, кросплатформни
 
 ## Перевірки
 
-PowerShell:
+PowerShell: не запускай `.venv`-інтерпретатор або `ci.cmd` через оператор виклику `&`. З кореня репозиторію використовуй `cmd.exe /d /c`:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
+cmd.exe /d /c '.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt'
+cmd.exe /d /c '.\.venv\Scripts\python.exe -m pytest -q'
 New-Item -ItemType Directory -Force build
-.\.venv\Scripts\python.exe -m zipapp src -o build/hello.pyz -m "hello_app.__main__:main"
-.\.venv\Scripts\python.exe build/hello.pyz
+cmd.exe /d /c '.\.venv\Scripts\python.exe -m zipapp src -o build\hello.pyz -m "hello_app.__main__:main"'
+cmd.exe /d /c '.\.venv\Scripts\python.exe build\hello.pyz'
+cmd.exe /d /c '.\ci.cmd'
 ```
 
 Перевір, що остання команда виводить рівно `Hello World`. Скрипт `ci.cmd` має автоматично перевіряти це порівняння та повертати ненульовий код при розбіжності.
